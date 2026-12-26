@@ -1,0 +1,2156 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ôn tập Kiểm tra Học kì I – Tin học 3 (KNTT)</title>
+<style>
+  :root {
+    --green-header: #79bc43;
+    --green-dark: #4f8c26;
+    --green-light: #d7e8a9;
+    --green-badge: #8ac449;
+    --pink-main: #d81b60;
+    --pink-flower: #ee5285;
+    --blue-start: #0077b6;
+    --cream-box: #f5ebd1;
+    --note-bg: #fff8e1;
+    --note-border: #ffe082;
+    --note-text: #795548;
+    --border-gray: #b5b9bc;
+    --text-dark: #23272a;
+    --correct: #2e7d32;
+    --correct-bg: #e8f5e9;
+    --wrong: #c62828;
+    --wrong-bg: #ffebee;
+    --lv1: #2e7d32;
+    --lv2: #0277bd;
+    --lv3: #d84315;
+  }
+
+  * {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  input, textarea {
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  body {
+    margin: 0;
+    padding: 12px 12px 44px;
+    font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg, #e7f2df 0%, #dceaf4 100%);
+    color: var(--text-dark);
+    line-height: 1.48;
+  }
+
+  /* Thanh điều khiển trên cùng */
+  .top-toolbar {
+    max-width: 1280px;
+    margin: 0 auto 10px;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 10px 16px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border: 2px solid #c5e1a5;
+  }
+
+  .student-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .student-info input {
+    padding: 6px 10px;
+    border: 1.5px solid #cfd8dc;
+    border-radius: 8px;
+    font-size: 13.5px;
+    outline: none;
+  }
+
+  .student-info input:focus {
+    border-color: var(--green-header);
+  }
+
+  .toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+
+  .progress-pill {
+    background: #eef7e3;
+    color: #33691e;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    border: 1px solid #aed581;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 10px;
+    padding: 7px 13px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .btn:active { transform: scale(0.97); }
+  .btn-note { background: #fff8e1; color: #8d4e00; border: 1.5px solid #ffd54f; }
+  .btn-shuffle { background: #ede7f6; color: #4527a0; border: 1.5px solid #b39ddb; }
+  .btn-word {
+    background: linear-gradient(180deg, #1e88e5, #1565c0);
+    color: #ffffff;
+    box-shadow: 0 3px 8px rgba(21,101,192,0.28);
+  }
+  .btn-sound { background: #e3f2fd; color: #0d47a1; }
+  .btn-reset { background: #fff3e0; color: #e65100; }
+  .btn-submit {
+    background: linear-gradient(180deg, #66bb6a, #43a047);
+    color: #fff;
+    box-shadow: 0 3px 8px rgba(67,160,71,0.3);
+  }
+
+  /* Thanh chuyển trang + Bản đồ 20 câu */
+  .nav-panel {
+    max-width: 1280px;
+    margin: 0 auto 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .page-switcher {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    flex: 1;
+    min-width: 260px;
+    max-width: 560px;
+    border: 2px solid #c5e1a5;
+    background: #ffffff;
+    color: #37474f;
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.18s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+
+  .tab-btn:hover {
+    border-color: var(--green-header);
+    background: #f5fbf0;
+  }
+
+  .tab-btn.active {
+    background: linear-gradient(180deg, #79bc43, #5c9e2d);
+    color: #ffffff;
+    border-color: #4f8c26;
+    box-shadow: 0 5px 14px rgba(92,158,45,0.3);
+  }
+
+  .tab-badge {
+    font-size: 11.5px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: rgba(0,0,0,0.08);
+  }
+
+  .tab-btn.active .tab-badge {
+    background: rgba(255,255,255,0.24);
+    color: #fff;
+  }
+
+  /* Thanh chỉ số 20 câu hỏi */
+  .q-map-bar {
+    background: #ffffff;
+    border: 1.5px solid #d7e8a9;
+    border-radius: 12px;
+    padding: 7px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+
+  .q-map-label {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #455a64;
+    margin-right: 4px;
+  }
+
+  .q-dot {
+    width: 30px;
+    height: 28px;
+    border-radius: 8px;
+    border: 1.5px solid #cfd8dc;
+    background: #fafafa;
+    color: #455a64;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.14s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .q-dot:hover {
+    border-color: var(--green-header);
+    transform: translateY(-1px);
+  }
+
+  .q-dot.answered {
+    background: #e1f5fe;
+    border-color: #0288d1;
+    color: #01579b;
+  }
+
+  .q-dot.dot-ok {
+    background: var(--correct-bg);
+    border-color: var(--correct);
+    color: var(--correct);
+  }
+
+  .q-dot.dot-err {
+    background: var(--wrong-bg);
+    border-color: var(--wrong);
+    color: var(--wrong);
+  }
+
+  /* Ẩn/hiện từng trang sách */
+  .page-view { display: none; }
+  .page-view.active { display: block; animation: fadeIn 0.22s ease; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Khung 2 trang sách giáo khoa */
+  .book-spread {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.16);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .book-page {
+    position: relative;
+    padding: 0 24px 56px;
+    background: #ffffff;
+    min-height: 920px;
+    overflow: hidden;
+  }
+
+  .page-left {
+    border-right: 1px solid #e0e0e0;
+    box-shadow: inset -14px 0 22px -16px rgba(0,0,0,0.18);
+  }
+
+  .page-right {
+    padding-top: 22px;
+    box-shadow: inset 14px 0 22px -16px rgba(0,0,0,0.15);
+  }
+
+  .page-pad-top {
+    padding-top: 22px;
+  }
+
+  /* Watermark chìm kiểu SGK */
+  .watermark {
+    position: absolute;
+    top: 48%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-12deg);
+    font-size: 36px;
+    font-weight: 900;
+    color: rgba(121, 188, 67, 0.055);
+    text-align: center;
+    pointer-events: none;
+    white-space: nowrap;
+    letter-spacing: 2px;
+    z-index: 0;
+  }
+
+  .page-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Header xanh lá cong kiểu SGK */
+  .sgk-banner {
+    margin: 0 -24px 12px;
+    background: var(--green-header);
+    color: #ffffff;
+    padding: 16px 22px 24px;
+    border-bottom-left-radius: 45% 22px;
+    border-bottom-right-radius: 55% 20px;
+    text-align: center;
+  }
+
+  .sgk-banner h1 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.15);
+    line-height: 1.32;
+  }
+
+  /* Huy hiệu HK1 + Tiêu đề hồng */
+  .lesson-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: -24px;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .badge-wrapper {
+    width: 78px;
+    height: 78px;
+    flex-shrink: 0;
+  }
+
+  .lesson-title {
+    margin: 12px 0 0;
+    font-size: 21px;
+    font-weight: 900;
+    color: var(--pink-main);
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    line-height: 1.25;
+  }
+
+  /* Hộp mục tiêu xanh cốm */
+  .goal-box {
+    background: var(--green-light);
+    border-radius: 14px;
+    padding: 10px 15px;
+    margin: 0 0 14px 10px;
+    font-size: 13.2px;
+  }
+
+  .goal-box strong { display: block; margin-bottom: 3px; color: #2c4a12; }
+  .goal-box ul { margin: 0; padding-left: 18px; }
+  .goal-box li { margin-bottom: 2px; }
+
+  /* Tiêu đề phần trong trang */
+  .section-pill-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 4px 0 10px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #e6f0d8;
+  }
+
+  .level-banner {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #fff;
+    font-weight: 900;
+    font-size: 13px;
+    padding: 4px 12px;
+    border-radius: 9px;
+    text-transform: uppercase;
+  }
+
+  .lv1-bg { background: var(--lv1); }
+  .lv2-bg { background: var(--lv2); }
+  .lv3-bg { background: var(--lv3); }
+
+  .section-sub {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #455a64;
+  }
+
+  /* Khối câu hỏi trắc nghiệm */
+  .quiz-card {
+    background: #fafcf8;
+    border: 1.5px solid #dce7d3;
+    border-radius: 13px;
+    padding: 11px 13px;
+    margin: 0 0 12px;
+    transition: box-shadow 0.2s, border-color 0.2s;
+  }
+
+  .quiz-card.highlight-jump {
+    box-shadow: 0 0 0 3px rgba(255, 152, 0, 0.45);
+    border-color: #ff9800;
+  }
+
+  .quiz-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+
+  .meta-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .q-tag {
+    display: inline-block;
+    background: var(--pink-main);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 12px;
+  }
+
+  .lv-chip {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 10px;
+    color: #fff;
+  }
+
+  .topic-chip {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #33691e;
+    background: #edf6e2;
+    padding: 2px 8px;
+    border-radius: 8px;
+    border: 1px solid #c5e1a5;
+  }
+
+  .quiz-q {
+    font-size: 14.2px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #1f2937;
+    line-height: 1.44;
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5.5px;
+  }
+
+  .option-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    background: #ffffff;
+    border: 1.5px solid #cfd8dc;
+    border-radius: 9px;
+    padding: 7px 10px;
+    cursor: pointer;
+    font-size: 13.7px;
+    transition: all 0.14s;
+  }
+
+  .option-item:hover {
+    border-color: #66bb6a;
+    background: #f4fbf1;
+  }
+
+  .option-item.selected {
+    border-color: #0288d1;
+    background: #e1f5fe;
+    font-weight: 600;
+  }
+
+  .option-item.is-correct {
+    border-color: var(--correct) !important;
+    background: var(--correct-bg) !important;
+    color: #1b5e20;
+    font-weight: 700;
+  }
+
+  .option-item.is-wrong {
+    border-color: var(--wrong) !important;
+    background: var(--wrong-bg) !important;
+    color: #b71c1c;
+  }
+
+  .opt-letter {
+    font-weight: 900;
+    color: #4f8c26;
+    min-width: 19px;
+  }
+
+  /* Note vị trí tìm đáp án trong SGK */
+  .sgk-note {
+    margin-top: 8px;
+    background: var(--note-bg);
+    border: 1.5px dashed var(--note-border);
+    border-radius: 9px;
+    padding: 5px 10px;
+    font-size: 12.4px;
+    color: var(--note-text);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  body.hide-notes .sgk-note {
+    display: none;
+  }
+
+  .feedback-line {
+    margin-top: 7px;
+    font-size: 12.8px;
+    font-weight: 600;
+    padding: 7px 10px;
+    border-radius: 8px;
+    display: none;
+    line-height: 1.42;
+  }
+
+  .feedback-line.show { display: block; }
+  .feedback-line.ok { background: var(--correct-bg); color: var(--correct); border-left: 4px solid var(--correct); }
+  .feedback-line.err { background: var(--wrong-bg); color: var(--wrong); border-left: 4px solid var(--wrong); }
+
+  /* Hộp nhắc ôn tập Thực hành (không tiết lộ đề) */
+  .practice-box {
+    background: #eef7fd;
+    border-radius: 14px;
+    padding: 13px 15px;
+    margin-top: 12px;
+    border: 2px solid #81d4fa;
+    box-shadow: 0 3px 10px rgba(2, 119, 189, 0.1);
+  }
+
+  .practice-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #01579b;
+    font-weight: 900;
+    font-size: 14.4px;
+    margin-bottom: 6px;
+  }
+
+  .practice-intro {
+    font-size: 13px;
+    color: #263238;
+    margin: 0 0 8px;
+  }
+
+  .practice-item {
+    background: #ffffff;
+    border: 1.5px solid #b3e5fc;
+    border-radius: 10px;
+    padding: 8px 11px;
+    margin-bottom: 7px;
+    font-size: 13px;
+    color: #263238;
+  }
+
+  .practice-item:last-of-type {
+    margin-bottom: 6px;
+  }
+
+  .practice-item-title {
+    font-weight: 800;
+    color: #0277bd;
+    margin-bottom: 3px;
+  }
+
+  .practice-item ul {
+    margin: 0;
+    padding-left: 18px;
+  }
+
+  .practice-item li {
+    margin-bottom: 2px;
+  }
+
+  .practice-tip {
+    font-size: 12.4px;
+    color: #004d40;
+    background: #e0f2f1;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-weight: 600;
+  }
+
+  /* Hộp ghi nhớ tổng hợp cuối Trang 2 */
+  .remember-box {
+    background: var(--cream-box);
+    border-radius: 14px;
+    padding: 12px 15px;
+    margin-top: 12px;
+    border: 1.5px solid #e6d3a7;
+    box-shadow: 0 3px 8px rgba(160, 130, 60, 0.14);
+  }
+
+  .remember-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--pink-main);
+    font-weight: 900;
+    font-size: 14.2px;
+    margin-bottom: 6px;
+  }
+
+  .remember-list {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 13px;
+    color: #4e342e;
+  }
+
+  .remember-list li {
+    margin-bottom: 3px;
+  }
+
+  /* Số trang SGK ở góc dưới */
+  .page-footer-num {
+    position: absolute;
+    bottom: 14px;
+    background: var(--green-light);
+    color: #3a6117;
+    font-weight: 900;
+    font-size: 13.5px;
+    padding: 4px 18px;
+  }
+
+  .num-left { left: 0; border-top-right-radius: 14px; border-bottom-right-radius: 14px; }
+  .num-right { right: 0; border-top-left-radius: 14px; border-bottom-left-radius: 14px; }
+
+  /* Điều hướng dưới trang */
+  .bottom-nav {
+    max-width: 1280px;
+    margin: 14px auto 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* Hộp thoại chung (Kết quả + Xuất Word) */
+  .result-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.48);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    padding: 16px;
+  }
+
+  .result-modal-overlay.open { display: flex; }
+
+  .result-modal {
+    background: #ffffff;
+    border-radius: 20px;
+    max-width: 520px;
+    width: 100%;
+    padding: 24px;
+    text-align: center;
+    box-shadow: 0 18px 45px rgba(0,0,0,0.25);
+    border: 4px solid var(--green-header);
+    max-height: 92vh;
+    overflow-y: auto;
+  }
+
+  .word-modal {
+    border-color: #1e88e5;
+    text-align: left;
+  }
+
+  .form-group {
+    margin-bottom: 12px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 800;
+    color: #263238;
+    margin-bottom: 4px;
+  }
+
+  .form-group input[type="text"] {
+    width: 100%;
+    padding: 8px 11px;
+    border: 1.5px solid #b0bec5;
+    border-radius: 9px;
+    font-size: 13.5px;
+    outline: none;
+    font-family: inherit;
+  }
+
+  .form-group input[type="text"]:focus {
+    border-color: #1e88e5;
+    box-shadow: 0 0 0 3px rgba(30, 136, 229, 0.16);
+  }
+
+  .form-hint {
+    font-size: 12px;
+    color: #607d8b;
+    margin-top: 4px;
+    line-height: 1.38;
+  }
+
+  .check-group {
+    background: #f5f9fc;
+    border: 1.5px solid #cfe3f5;
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .check-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.2px;
+    font-weight: 600;
+    color: #263238;
+    cursor: pointer;
+  }
+
+  .check-row input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #1e88e5;
+    cursor: pointer;
+  }
+
+  .score-circle {
+    width: 122px;
+    height: 122px;
+    border-radius: 50%;
+    margin: 10px auto 12px;
+    background: linear-gradient(135deg, #8ac449, #4caf50);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 18px rgba(76,175,80,0.35);
+  }
+
+  .score-big { font-size: 34px; font-weight: 900; line-height: 1; }
+  .score-sub { font-size: 13px; font-weight: 700; opacity: 0.92; }
+
+  .result-breakdown {
+    text-align: left;
+    background: #f5f9f2;
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin: 12px 0 16px;
+    font-size: 13.8px;
+  }
+
+  .result-breakdown div {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+    gap: 10px;
+    border-bottom: 1px dashed #dcedc8;
+  }
+
+  .result-breakdown div:last-child { border-bottom: none; }
+
+  @media (max-width: 1020px) {
+    .book-spread { grid-template-columns: 1fr; }
+    .page-left { border-right: none; border-bottom: 3px dashed #c5e1a5; box-shadow: none; }
+    .page-right { box-shadow: none; }
+  }
+
+  @media (max-width: 600px) {
+    .book-page { padding: 0 14px 52px; }
+    .sgk-banner { margin: 0 -14px 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Thanh công cụ trên cùng -->
+<div class="top-toolbar">
+  <div class="student-info">
+    <strong style="color:#33691e;">📘 Tin học 3 (KNTT) – Ôn tập HK I</strong>
+    <input type="text" id="studentName" placeholder="Họ và tên học sinh..." size="18">
+    <input type="text" id="studentClass" placeholder="Lớp (VD: 3A)..." size="9">
+  </div>
+  <div class="toolbar-actions">
+    <span class="progress-pill" id="progressText">Đã làm: 0 / 20 câu</span>
+    <button class="btn btn-note" id="btnNote" onclick="toggleNotes()">📌 Ghi chú SGK: Đang hiện</button>
+    <button class="btn btn-shuffle" id="btnShuffle" onclick="shuffleAllOptions()">🔀 Trộn đáp án</button>
+    <button class="btn btn-word" onclick="openWordModal()">📄 Xuất Word (In đề cương)</button>
+    <button class="btn btn-sound" id="btnSound" onclick="toggleSound()">🔊 Âm thanh: Bật</button>
+    <button class="btn btn-reset" onclick="resetAll()">🔄 Làm lại</button>
+    <button class="btn btn-submit" onclick="gradeAll()">✅ Nộp bài &amp; Chấm điểm</button>
+  </div>
+</div>
+
+<!-- Điều hướng 2 trang sách + bản đồ 20 câu -->
+<div class="nav-panel">
+  <div class="page-switcher">
+    <button class="tab-btn active" id="tabBtn1" onclick="switchPage(1)">
+      📖 Trang 1: Câu 1 – 10 (Mức 1 – Nhận biết) <span class="tab-badge">10 câu • 5,0đ</span>
+    </button>
+    <button class="tab-btn" id="tabBtn2" onclick="switchPage(2)">
+      📖 Trang 2: Câu 11 – 20 &amp; Ôn Thực hành <span class="tab-badge">10 câu + Thực hành</span>
+    </button>
+  </div>
+  <div class="q-map-bar" id="qMapBar">
+    <span class="q-map-label">Chọn nhanh câu:</span>
+  </div>
+</div>
+
+<!-- ==================== TRANG 1: CÂU 1 - 10 ==================== -->
+<div class="page-view active" id="pageView1">
+  <div class="book-spread">
+    <!-- TRANG TRÁI (1): Tiêu đề + Câu 1 - 5 -->
+    <section class="book-page page-left">
+      <div class="watermark">KẾT NỐI TRI THỨC<br>VỚI CUỘC SỐNG</div>
+      <div class="page-content">
+        <div class="sgk-banner">
+          <h1>ÔN TẬP KIỂM TRA CUỐI HỌC KÌ I<br>MÔN TIN HỌC LỚP 3 (KNTT)</h1>
+        </div>
+
+        <div class="lesson-header">
+          <div class="badge-wrapper">
+            <svg viewBox="0 0 100 100" width="78" height="78">
+              <circle cx="42" cy="40" r="35" fill="#d7e8a9" stroke="#ffffff" stroke-width="3"/>
+              <path d="M56,16 C64,12 72,22 76,28 C84,30 92,38 86,47 C82,54 88,65 80,72 C73,79 62,74 55,79 C46,84 36,80 32,71 C28,62 20,56 24,46 C27,37 36,34 40,26 C44,18 49,19 56,16 Z"
+                    fill="#ee5285" stroke="#ffffff" stroke-width="2.5"/>
+              <text x="55" y="42" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="900">HỌC KÌ</text>
+              <text x="55" y="67" text-anchor="middle" fill="#ffffff" font-size="27" font-weight="900">I</text>
+            </svg>
+          </div>
+          <h2 class="lesson-title">BỘ ĐỀ 20 CÂU TRẮC NGHIỆM</h2>
+        </div>
+
+        <div class="goal-box">
+          <strong>Hướng dẫn ôn tập dành cho học sinh:</strong>
+          <ul>
+            <li>Phạm vi: <strong>Chủ đề 1 (Bài 1–5, tr. 5–29), Chủ đề 2 (Bài 6, tr. 30–33) và Bài 10 (tr. 46–49)</strong>.</li>
+            <li>Thang điểm ôn trắc nghiệm: <strong>20 câu × 0,5 điểm = 10 điểm</strong> (Mức 1: 10 câu, Mức 2: 6 câu, Mức 3: 4 câu).</li>
+            <li>Mỗi câu đều có <strong>Ghi chú bài và trang SGK</strong> để em tra cứu; đừng quên xem thêm mục <strong>Nhắc nhở ôn Thực hành</strong> ở cuối Trang 2 nhé!</li>
+          </ul>
+        </div>
+
+        <div class="section-pill-bar">
+          <span class="level-banner lv1-bg">MỨC 1 – NHẬN BIẾT</span>
+          <span class="section-sub">Câu 1 đến Câu 5</span>
+        </div>
+
+        <div id="colP1Left"></div>
+      </div>
+      <div class="page-footer-num num-left">Trang 1 • Câu 1–5</div>
+    </section>
+
+    <!-- TRANG PHẢI (1): Câu 6 - 10 -->
+    <section class="book-page page-right">
+      <div class="watermark">KẾT NỐI TRI THỨC<br>VỚI CUỘC SỐNG</div>
+      <div class="page-content">
+        <div class="section-pill-bar">
+          <span class="level-banner lv1-bg">MỨC 1 – NHẬN BIẾT (TIẾP)</span>
+          <span class="section-sub">Câu 6 đến Câu 10</span>
+        </div>
+
+        <div id="colP1Right"></div>
+      </div>
+      <div class="page-footer-num num-right">Trang 1 • Câu 6–10</div>
+    </section>
+  </div>
+
+  <div class="bottom-nav">
+    <span style="font-size:13px; color:#546e7a; font-weight:700;">Đang xem: Trang 1 (Câu 1 – 10)</span>
+    <button class="btn btn-submit" onclick="switchPage(2)">Sang Trang 2 (Câu 11 – 20 &amp; Ôn Thực hành) ➡️</button>
+  </div>
+</div>
+
+<!-- ==================== TRANG 2: CÂU 11 - 20 + NHẮC ÔN THỰC HÀNH ==================== -->
+<div class="page-view" id="pageView2">
+  <div class="book-spread">
+    <!-- TRANG TRÁI (2): Câu 11 - 16 (Mức 2) -->
+    <section class="book-page page-left page-pad-top">
+      <div class="watermark">KẾT NỐI TRI THỨC<br>VỚI CUỘC SỐNG</div>
+      <div class="page-content">
+        <div class="section-pill-bar">
+          <span class="level-banner lv2-bg">MỨC 2 – KẾT NỐI</span>
+          <span class="section-sub">Câu 11 đến Câu 16</span>
+        </div>
+
+        <div id="colP2Left"></div>
+      </div>
+      <div class="page-footer-num num-left">Trang 2 • Câu 11–16</div>
+    </section>
+
+    <!-- TRANG PHẢI (2): Câu 17 - 20 (Mức 3) + Nhắc ôn Thực hành + Mục lục tra cứu -->
+    <section class="book-page page-right">
+      <div class="watermark">KẾT NỐI TRI THỨC<br>VỚI CUỘC SỐNG</div>
+      <div class="page-content">
+        <div class="section-pill-bar">
+          <span class="level-banner lv3-bg">MỨC 3 – VẬN DỤNG</span>
+          <span class="section-sub">Câu 17 đến Câu 20</span>
+        </div>
+
+        <div id="colP2Right"></div>
+
+        <!-- Khung Nhắc nhở Ôn tập Thực hành (không tiết lộ đề) -->
+        <div class="practice-box" id="practiceReminderBox">
+          <div class="practice-head">
+            <svg width="28" height="28" viewBox="0 0 46 46" style="flex-shrink:0;">
+              <rect x="4" y="6" width="38" height="26" rx="4" fill="#0288d1" stroke="#01579b" stroke-width="2"/>
+              <rect x="8" y="10" width="30" height="18" rx="2" fill="#e1f5fe"/>
+              <rect x="17" y="32" width="12" height="4" fill="#01579b"/>
+              <rect x="12" y="36" width="22" height="4" rx="2" fill="#0277bd"/>
+              <path d="M15,19 L21,24 L31,14" stroke="#2e7d32" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>NHẮC NHỞ ÔN TẬP PHẦN THỰC HÀNH (TRÊN MÁY TÍNH)</span>
+          </div>
+          <p class="practice-intro">Ngoài phần trắc nghiệm lý thuyết, các em nhớ luyện tập thêm trên máy tính <strong>2 nhóm kĩ năng thực hành</strong> trọng tâm sau đây:</p>
+
+          <div class="practice-item">
+            <div class="practice-item-title">⌨️ 1. Thực hành gõ bàn phím và soạn thảo văn bản cơ bản (Chủ đề 1 – Bài 4, Bài 5)</div>
+            <ul>
+              <li>Đặt tay đúng trên hàng phím cơ sở (dựa vào hai phím có gai <strong>F</strong> và <strong>J</strong>), tập gõ các câu hoặc đoạn thơ ngắn <strong>không dấu</strong> rõ ràng, đúng chính tả.</li>
+              <li>Thành thạo các phím: <strong>Space</strong> (dấu cách giữa các từ), <strong>Enter</strong> (xuống dòng), <strong>Shift / Caps Lock</strong> (viết chữ hoa đầu dòng) và <strong>Backspace</strong> (xóa chữ gõ nhầm).</li>
+            </ul>
+          </div>
+
+          <div class="practice-item">
+            <div class="practice-item-title">🌐 2. Thực hành tìm kiếm thông tin trên Internet (Chủ đề 2 – Bài 6)</div>
+            <ul>
+              <li>Biết cách khởi động trình duyệt web (<strong>Google Chrome</strong>) trên máy tính.</li>
+              <li>Tự thực hành gõ từ khóa để tìm kiếm các nội dung <strong>học tập, khám phá thế giới, giải trí lành mạnh</strong> phù hợp với lứa tuổi học sinh lớp 3.</li>
+              <li>Biết nhận diện và tránh xa những trang web có nội dung không phù hợp với lứa tuổi.</li>
+            </ul>
+          </div>
+
+          <div class="practice-tip">💡 Lưu ý: Khi thực hành, các em nhớ ngồi thẳng lưng đúng tư thế, gõ phím và bấm chuột nhẹ nhàng nhé!</div>
+        </div>
+
+        <!-- Khung Ghi nhớ tra cứu nhanh SGK -->
+        <div class="remember-box">
+          <div class="remember-head">
+            <svg width="30" height="30" viewBox="0 0 46 46" style="flex-shrink:0;">
+              <rect x="5" y="6" width="30" height="24" rx="5" fill="#ef5350" stroke="#c62828" stroke-width="2"/>
+              <rect x="9" y="10" width="22" height="14" rx="2" fill="#e1f5fe"/>
+              <circle cx="16" cy="16" r="2" fill="#1565c0"/><circle cx="24" cy="16" r="2" fill="#1565c0"/>
+              <path d="M16,20 Q20,23 24,20" stroke="#1565c0" stroke-width="1.8" fill="none"/>
+              <circle cx="36" cy="34" r="8" fill="#ffca28" stroke="#f57f17" stroke-width="1.5"/>
+              <text x="36" y="38" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">!</text>
+            </svg>
+            <span>MỤC LỤC TRA CỨU NHANH SGK TIN HỌC 3 (KNTT)</span>
+          </div>
+          <ul class="remember-list">
+            <li><strong>Chủ đề 1 – Bài 1 &amp; Bài 2 (trong tr. 5–29):</strong> 3 dạng thông tin thường gặp (chữ, hình ảnh, âm thanh); vai trò xử lí thông tin của bộ não và thiết bị (ti vi).</li>
+            <li><strong>Chủ đề 1 – Bài 3 (trong tr. 5–29):</strong> 4 thành phần máy tính để bàn, chức năng màn hình/chuột, màn hình cảm ứng (tr. 15) và an toàn về điện (tr. 16).</li>
+            <li><strong>Chủ đề 1 – Bài 4 &amp; Bài 5 (trong tr. 5–29):</strong> Tắt máy đúng cách, thao tác chuột (di chuyển, kéo thả tr. 24), nghỉ ngơi sau 30 phút (tr. 19); phím có gai F/J và phím Enter xuống dòng.</li>
+            <li><strong>Chủ đề 2 – Bài 6 (tr. 30–33):</strong> Đặc điểm thông tin trên Internet, nhận diện nội dung không phù hợp và nhờ người lớn hướng dẫn (tr. 32–33).</li>
+            <li><strong>Chủ đề 4 – Bài 10 (tr. 46–49):</strong> Bảo vệ thông tin cá nhân và gia đình khi sử dụng máy tính và Internet.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="page-footer-num num-right">Trang 2 • Câu 17–20</div>
+    </section>
+  </div>
+
+  <div class="bottom-nav">
+    <button class="btn btn-reset" onclick="switchPage(1)">⬅️ Quay lại Trang 1 (Câu 1 – 10)</button>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button class="btn btn-word" onclick="openWordModal()">📄 Xuất Word (In đề cương)</button>
+      <button class="btn btn-submit" onclick="gradeAll()">✅ Nộp bài &amp; Chấm điểm (20 câu)</button>
+    </div>
+  </div>
+</div>
+
+<!-- Hộp thoại kết quả chấm điểm -->
+<div class="result-modal-overlay" id="resultModal">
+  <div class="result-modal">
+    <h2 style="margin:0; color:#2e7d32;">🎉 KẾT QUẢ ÔN TẬP HỌC KÌ I</h2>
+    <p style="margin:4px 0 8px; color:#546e7a; font-weight:700;" id="resultStudent"></p>
+    <div class="score-circle">
+      <div class="score-big" id="finalScore">0</div>
+      <div class="score-sub">/ 10 điểm</div>
+    </div>
+    <p style="font-weight:700; color:#d81b60; margin:6px 0;" id="resultPraise"></p>
+    <div class="result-breakdown" id="resultDetails"></div>
+    <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+      <button class="btn btn-shuffle" onclick="closeModal(); shuffleAllOptions();">🔀 Trộn đáp án &amp; Làm lại</button>
+      <button class="btn btn-reset" onclick="closeModal(); resetAll();">🔄 Làm lại</button>
+      <button class="btn btn-submit" onclick="closeModal()">👀 Xem đáp án chi tiết</button>
+    </div>
+  </div>
+</div>
+
+<!-- Hộp thoại cấu hình Xuất file Word in đề cương -->
+<div class="result-modal-overlay" id="wordModal">
+  <div class="result-modal word-modal">
+    <h2 style="margin:0 0 6px; color:#1565c0; font-size:19px;">📄 Xuất file Word – In Đề cương Ôn tập</h2>
+    <p style="margin:0 0 14px; font-size:13px; color:#546e7a;">Tùy chỉnh thông tin và nhập đường dẫn ôn tập trực tuyến (GitHub Pages) để xuất ra file Word chuẩn khổ giấy A4, sẵn sàng in cho học sinh.</p>
+
+    <div class="form-group">
+      <label for="wordDocTitle">Tiêu đề đề cương:</label>
+      <input type="text" id="wordDocTitle" value="ĐỀ CƯƠNG ÔN TẬP KIỂM TRA CUỐI HỌC KÌ I">
+    </div>
+
+    <div class="form-group">
+      <label for="wordDocSub">Thông tin môn học / năm học:</label>
+      <input type="text" id="wordDocSub" value="Môn: Tin học lớp 3 (SGK Kết nối tri thức) – Năm học: 2026 - 2027">
+    </div>
+
+    <div class="form-group">
+      <label for="wordOnlineLink">🔗 Đường link ôn tập trực tuyến (GitHub Pages / Web):</label>
+      <input type="text" id="wordOnlineLink" placeholder="VD: https://ten-trang-web.github.io/ontap-tinhoc3.html">
+      <div class="form-hint">Khi in ra Word, đường link này sẽ hiện nổi bật trong khung hướng dẫn để học sinh gõ vào máy tính tự ôn và chấm điểm. Nếu để trống, bản Word sẽ tạo sẵn dòng chấm để viết tay.</div>
+    </div>
+
+    <div class="check-group">
+      <label class="check-row"><input type="checkbox" id="chkWordNotes" checked> Kèm ghi chú bài và trang SGK dưới mỗi câu hỏi</label>
+      <label class="check-row"><input type="checkbox" id="chkWordPractice" checked> Kèm Phần II: Nhắc nhở ôn tập Thực hành (không lộ đề)</label>
+      <label class="check-row"><input type="checkbox" id="chkWordIndex" checked> Kèm Mục lục tra cứu nhanh SGK Tin học 3</label>
+      <label class="check-row"><input type="checkbox" id="chkWordAnswers"> Kèm Bảng đáp án ở trang riêng (dành cho GV / phụ huynh)</label>
+    </div>
+
+    <div style="display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap;">
+      <button class="btn btn-reset" onclick="closeWordModal()">✖️ Đóng</button>
+      <button class="btn btn-word" onclick="exportToWord()">⬇️ Tải file Word (.doc)</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const BASE_QUESTIONS = [
+  {
+    "id": 1,
+    "level": 1,
+    "levelText": "Mức 1 – Nhận biết",
+    "topic": "Chủ đề 1 – Bài 2",
+    "pageRef": "SGK Tin học 3 KNTT – Chủ đề 1, Bài 2 (phạm vi Chủ đề 1: trang 5–29)",
+    "question": "Bộ phận nào giúp con người xử lý thông tin thu nhận để đưa ra quyết định?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Bộ não."
+      },
+      {
+        "key": "B",
+        "text": "Đôi mắt."
+      },
+      {
+        "key": "C",
+        "text": "Đôi tai."
+      },
+      {
+        "key": "D",
+        "text": "Trái tim."
+      }
+    ],
+    "answer": "A",
+    "explain": "Đôi mắt và đôi tai giúp thu nhận thông tin, còn bộ não là bộ phận xử lí thông tin thu nhận được để đưa ra quyết định (SGK Tin học 3 KNTT, Chủ đề 1, Bài 2)."
+  },
+  {
+    "id": 2,
+    "level": 1,
+    "levelText": "Mức 1 – Nhận biết",
+    "topic": "Chủ đề 1 – Bài 3",
+    "pageRef": "SGK Tin học 3 KNTT – Chủ đề 1, Bài 3 (phạm vi Chủ đề 1: trang 5–29)",
+    "question": "Máy tính để bàn gồm mấy thành phần cơ bản?",
+    "options": [
+      {
+        "key": "A",
+        "text": "2."
+      },
+      {
+        "key": "B",
+        "text": "3."
+      },
+      {
+        "key": "C",
+        "text": "4."
+      },
+      {
+        "key": "D",
+        "text": "5."
+      }
+    ],
+    "answer": "C",
+    "explain": "Máy tính để bàn gồm 4 thành phần cơ bản: thân máy, màn hình, bàn phím và chuột (SGK Tin học 3 KNTT, Chủ đề 1, Bài 3)."
+  },
+  {
+    "id": 3,
+    "level": 1,
+    "levelText": "Mức 1 – Nhận biết",
+    "topic": "Chủ đề 1 – Bài 3",
+    "pageRef": "SGK Tin học 3 KNTT – Chủ đề 1, Bài 3 (phạm vi Chủ đề 1: trang 5–29)",
+    "question": "Màn hình máy tính có chức năng gì?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Hiển thị kết quả làm việc của máy tính."
+      },
+      {
+        "key": "B",
+        "text": "Phát ra âm thanh."
+      },
+      {
+        "key": "C",
+        "text": "Giúp điều khiển máy tính thuận tiện hơn."
+      },
+      {
+        "key": "D",
+        "text": "Dùng để nhập văn bản."
+      }
+    ],
+    "answer": "A",
+    "explain": "Màn hình máy tính có chức năng hiển thị kết quả làm việc của máy tính (SGK Tin học 3 KNTT, Chủ đề 1, Bài 3)."
+  },
+  {
+    "id": 4,
+    "level": 1,
+    "levelText": "Mức 1 – Nhận biết",
+    "topic": "Chủ đề 1 – Bài 3",
+    "pageRef": "SGK Tin học 3 KNTT – Chủ đề 1, Bài 3 (phạm vi Chủ đề 1: trang 5–29)",
+    "question": "Chuột máy tính có chức năng gì?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Hiển thị kết quả làm việc."
+      },
+      {
+        "key": "B",
+        "text": "Phát ra âm thanh."
+      },
+      {
+        "key": "C",
+        "text": "Giúp điều khiển máy tính thuận tiện hơn."
+      },
+      {
+        "key": "D",
+        "text": "Dùng để nhập văn bản."
+      }
+    ],
+    "answer": "C",
+    "explain": "Chuột máy tính giúp em điều khiển máy tính thuận tiện hơn (SGK Tin học 3 KNTT, Chủ đề 1, Bài 3)."
+  },
+  {
+    "id": 5,
+    "level": 1,
+    "levelText": "Mức 1 – Nhận biết",
+    "topic": "Chủ đề 1 – Bài 3",
+    "pageRef": "SGK Tin học 3 KNTT – Chủ đề 1, Bài 3 (phạm vi Chủ đề 1: trang 5–29)",
+    "question": "Đâu là biện pháp an toàn về điện khi sử dụng máy tính?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Để máy tính ở nơi khô ráo, thoáng mát."
+      },
+      {
+        "key": "B",
+        "text": "Sử dụng máy tính khi trời có sấm sét."
+      },
+      {
+        "key": "C",
+        "text": "Để bàn phím bị đổ nước bẩn."
+      },
+      {
+        "key": "D",
+        "text": "Sử dụng máy tính khi tay ướt."
+      }
+    ],
+    "answer": "A",
+    "explain": "Để máy tính ở nơi khô ráo, thoáng mát là biện pháp giúp đảm bảo an toàn về điện và tránh hư hỏng máy tính (SGK Tin học 3 KNTT, Chủ đề 1, Bài 3)."
+  },
+  {
+    "id": 6,
+    "level": 1,
+    "levelText": "Mức 1 – Nhận biết",
+    "topic": "Chủ đề 1 – Bài 4",
+    "pageRef": "SGK Tin học 3 KNTT – Chủ đề 1, Bài 4 (phạm vi Chủ đề 1: trang 5–29)",
+    "question": "Di chuyển chuột là?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Nhấn nút trái chuột rồi thả ngón tay."
+      },
+      {
+        "key": "B",
+        "text": "Nhấn nút phải chuột rồi thả ngón tay."
+      },
+      {
+        "key": "C",
+        "text": "Di chuyển chuột trên mặt phẳng."
+      },
+      {
+        "key": "D",
+        "text": "Nhấn liên tiếp hai lần nút chuột trái."
+      }
+    ],
+    "answer": "C",
+    "explain": "Thao tác di chuyển chuột là giữ chuột và di chuyển chuột trên mặt phẳng để con trỏ chuột di chuyển trên màn hình (SGK Tin học 3 KNTT, Chủ đề 1, Bài 4)."
+  },
+  {
+    "id": 7,
+    "level": 1,
+    "levelText": "Mức 1 – Nhận biết",
+    "topic": "Chủ đề 1 – Bài 5",
+    "pageRef": "SGK Tin học 3 KNTT – Chủ đề 1, Bài 5 (phạm vi Chủ đề 1: trang 5–29)",
+    "question": "Hai phím có gai là phím nào?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Phím A và phím B."
+      },
+      {
+        "key": "B",
+        "text": "Phím H và phím G."
+      },
+      {
+        "key": "C",
+        "text": "Phím C và phím N."
+      },
+      {
+        "key": "D",
+        "text": "Phím F và phím J."
+      }
+    ],
+    "answer": "D",
+    "explain": "Hai phím có gai ở hàng phím cơ sở là phím F và phím J, dùng làm mốc đặt hai ngón tay trỏ khi gõ bàn phím (SGK Tin học 3 KNTT, Chủ đề 1, Bài 5)."
+  },
+  {
+    "id": 8,
+    "level": 1,
+    "levelText": "Mức 1 – Nhận biết",
+    "topic": "Chủ đề 2 – Bài 6",
+    "pageRef": "SGK Tin học 3 KNTT – Chủ đề 2, Bài 6 (Trang 30–33)",
+    "question": "Phim, chương trình nào dưới đây trên Internet không phù hợp với lứa tuổi của các em?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Cuộc thi Tiếng anh IOE."
+      },
+      {
+        "key": "B",
+        "text": "Phim truyện cổ tích."
+      },
+      {
+        "key": "C",
+        "text": "Bổ trợ Tiếng Anh lớp 3."
+      },
+      {
+        "key": "D",
+        "text": "Phim ảnh bạo lực, phim kinh dị."
+      }
+    ],
+    "answer": "D",
+    "explain": "Phim ảnh bạo lực, phim kinh dị là nội dung không phù hợp với lứa tuổi học sinh tiểu học; các nội dung học tập và cổ tích đều phù hợp (SGK Tin học 3 KNTT, Chủ đề 2, Bài 6, trang 30–33)."
+  },
+  {
+    "id": 9,
+    "level": 1,
+    "levelText": "Mức 1 – Nhận biết",
+    "topic": "Chủ đề 4 – Bài 10",
+    "pageRef": "SGK Tin học 3 KNTT – Chủ đề 4, Bài 10 (Trang 46–49)",
+    "question": "Để bảo vệ thông tin cá nhân và gia đình, em nên làm gì khi sử dụng máy tính?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Đưa sở thích cá nhân lên Internet."
+      },
+      {
+        "key": "B",
+        "text": "Đăng ảnh gia đình lên Internet."
+      },
+      {
+        "key": "C",
+        "text": "Đăng thông tin cá nhân lên Internet."
+      },
+      {
+        "key": "D",
+        "text": "Cần cảnh giác khi khai báo thông tin trên những trò chơi điện tử."
+      }
+    ],
+    "answer": "D",
+    "explain": "Em không nên tự ý đăng thông tin, hình ảnh cá nhân hoặc gia đình lên mạng và cần cảnh giác khi khai báo thông tin trên trò chơi điện tử (SGK Tin học 3 KNTT, Chủ đề 4, Bài 10, trang 46–49)."
+  },
+  {
+    "id": 10,
+    "level": 1,
+    "levelText": "Mức 1 – Nhận biết",
+    "topic": "Chủ đề 1 – Bài 1",
+    "pageRef": "SGK Tin học 3 KNTT – Chủ đề 1, Bài 1 (Trang 7)",
+    "question": "Ba dạng thông tin thường gặp trong cuộc sống là những dạng nào?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Dạng chữ, dạng số và dạng bảng."
+      },
+      {
+        "key": "B",
+        "text": "Dạng chữ, dạng hình ảnh và dạng âm thanh."
+      },
+      {
+        "key": "C",
+        "text": "Dạng hình ảnh, dạng màu sắc và dạng mùi vị."
+      },
+      {
+        "key": "D",
+        "text": "Dạng âm thanh, dạng ánh sáng và dạng chuyển động."
+      }
+    ],
+    "answer": "B",
+    "explain": "Ba dạng thông tin thường gặp trong cuộc sống là: dạng chữ, dạng hình ảnh và dạng âm thanh (SGK Tin học 3 KNTT, Chủ đề 1, Bài 1, trang 7)."
+  },
+  {
+    "id": 11,
+    "level": 2,
+    "levelText": "Mức 2 – Kết nối",
+    "topic": "Chủ đề 1 – Bài 4",
+    "pageRef": "SGK Tin học 3 KNTT – Chủ đề 1, Bài 4 (phạm vi Chủ đề 1: trang 5–29)",
+    "question": "Em cần làm gì khi muốn tắt máy tính?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Nhấn vào nút nguồn trên thân máy tính."
+      },
+      {
+        "key": "B",
+        "text": "Nháy vào nút Start – Chọn Power – Chọn Shut down."
+      },
+      {
+        "key": "C",
+        "text": "Rút dây nguồn của máy tính."
+      },
+      {
+        "key": "D",
+        "text": "Nhờ bạn tắt hộ."
+      }
+    ],
+    "answer": "B",
+    "explain": "Cách tắt máy tính đúng cách là nháy vào nút Start → chọn Power → chọn Shut down để bảo vệ phần cứng và dữ liệu (SGK Tin học 3 KNTT, Chủ đề 1, Bài 4)."
+  },
+  {
+    "id": 12,
+    "level": 2,
+    "levelText": "Mức 2 – Kết nối",
+    "topic": "Chủ đề 1 – Bài 5",
+    "pageRef": "SGK Tin học 3 KNTT – Chủ đề 1, Bài 5 (phạm vi Chủ đề 1: trang 5–29)",
+    "question": "Trong khi nhập văn bản, để xuống dòng ta nhấn phím nào?",
+    "options": [
+      {
+        "key": "A",
+        "text": "ESC."
+      },
+      {
+        "key": "B",
+        "text": "Ctrl."
+      },
+      {
+        "key": "C",
+        "text": "Enter."
+      },
+      {
+        "key": "D",
+        "text": "Alt."
+      }
+    ],
+    "answer": "C",
+    "explain": "Khi gõ văn bản, phím Enter dùng để xuống dòng (SGK Tin học 3 KNTT, Chủ đề 1, Bài 5)."
+  },
+  {
+    "id": 13,
+    "level": 2,
+    "levelText": "Mức 2 – Kết nối",
+    "topic": "Chủ đề 1 – Bài 2",
+    "pageRef": "SGK Tin học 3 KNTT – Chủ đề 1, Bài 2 (Trang 11)",
+    "question": "Khi em bấm phím số 3 trên điều khiển ti vi, thông tin ti vi nhận được và kết quả xử lí của ti vi là gì?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Thông tin nhận được là hình ảnh; kết quả là tắt màn hình ti vi."
+      },
+      {
+        "key": "B",
+        "text": "Thông tin nhận được là số 3; kết quả là hiển thị chương trình trên kênh số 3."
+      },
+      {
+        "key": "C",
+        "text": "Thông tin nhận được là âm thanh; kết quả là tăng âm lượng của ti vi."
+      },
+      {
+        "key": "D",
+        "text": "Thông tin nhận được là màu sắc; kết quả là điều chỉnh độ sáng màn hình."
+      }
+    ],
+    "answer": "B",
+    "explain": "Khi bấm số 3 trên điều khiển, thông tin ti vi tiếp nhận là số 3 và kết quả xử lí là chuyển sang hiển thị chương trình trên kênh số 3 (SGK Tin học 3 KNTT, Chủ đề 1, Bài 2, trang 11)."
+  },
+  {
+    "id": 14,
+    "level": 2,
+    "levelText": "Mức 2 – Kết nối",
+    "topic": "Chủ đề 1 – Bài 3",
+    "pageRef": "SGK Tin học 3 KNTT – Chủ đề 1, Bài 3 (Trang 15)",
+    "question": "Trên điện thoại thông minh và máy tính bảng, bộ phận nào thực hiện cả chức năng của chuột và bàn phím?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Thân máy."
+      },
+      {
+        "key": "B",
+        "text": "Loa ngoài."
+      },
+      {
+        "key": "C",
+        "text": "Màn hình cảm ứng."
+      },
+      {
+        "key": "D",
+        "text": "Nút công tắc nguồn."
+      }
+    ],
+    "answer": "C",
+    "explain": "Trên điện thoại thông minh và máy tính bảng, màn hình cảm ứng thực hiện cả chức năng của chuột và bàn phím (SGK Tin học 3 KNTT, Chủ đề 1, Bài 3, trang 15)."
+  },
+  {
+    "id": 15,
+    "level": 2,
+    "levelText": "Mức 2 – Kết nối",
+    "topic": "Chủ đề 1 – Bài 4",
+    "pageRef": "SGK Tin học 3 KNTT – Chủ đề 1, Bài 4 (Trang 24)",
+    "question": "Để di chuyển một biểu tượng từ vị trí này sang vị trí khác trên màn hình nền, em sử dụng thao tác nào với chuột?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Nháy chuột."
+      },
+      {
+        "key": "B",
+        "text": "Nháy đúp chuột."
+      },
+      {
+        "key": "C",
+        "text": "Nháy nút phải chuột."
+      },
+      {
+        "key": "D",
+        "text": "Kéo thả chuột."
+      }
+    ],
+    "answer": "D",
+    "explain": "Thao tác kéo thả chuột (nhấn giữ nút trái chuột, di chuyển đến vị trí mới rồi thả tay) dùng để di chuyển biểu tượng trên màn hình nền (SGK Tin học 3 KNTT, Chủ đề 1, Bài 4, trang 24)."
+  },
+  {
+    "id": 16,
+    "level": 2,
+    "levelText": "Mức 2 – Kết nối",
+    "topic": "Chủ đề 2 – Bài 6",
+    "pageRef": "SGK Tin học 3 KNTT – Chủ đề 2, Bài 6 (Trang 32–33)",
+    "question": "Ý nào dưới đây KHÔNG phải là đặc điểm của thông tin trên Internet?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Đáng tin cậy, luôn chính xác."
+      },
+      {
+        "key": "B",
+        "text": "Được cập nhật thường xuyên."
+      },
+      {
+        "key": "C",
+        "text": "Đa dạng và phong phú."
+      },
+      {
+        "key": "D",
+        "text": "Là kho thông tin khổng lồ."
+      }
+    ],
+    "answer": "A",
+    "explain": "Thông tin trên Internet rất đa dạng, phong phú, được cập nhật thường xuyên và là kho thông tin khổng lồ nhưng không phải thông tin nào cũng đáng tin cậy, chính xác (SGK Tin học 3 KNTT, Chủ đề 2, Bài 6, trang 32–33)."
+  },
+  {
+    "id": 17,
+    "level": 3,
+    "levelText": "Mức 3 – Vận dụng",
+    "topic": "Chủ đề 1 – Bài 1",
+    "pageRef": "SGK Tin học 3 KNTT – Chủ đề 1, Bài 1 (Trang 5–7)",
+    "question": "Buổi trưa đi học về, trời nắng nóng và bạn Minh thấy trên bàn có một bình nước mát nên quyết định rót nước uống. Trong tình huống này, thông tin giúp Minh ra quyết định là gì?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Trời nắng nóng và thấy bình nước mát trên bàn."
+      },
+      {
+        "key": "B",
+        "text": "Hành động đi học về vào buổi trưa."
+      },
+      {
+        "key": "C",
+        "text": "Quyết định rót nước mát ra cốc để uống."
+      },
+      {
+        "key": "D",
+        "text": "Cảm giác hết khát sau khi đã uống nước."
+      }
+    ],
+    "answer": "A",
+    "explain": "Thông tin Minh thu nhận được là \"trời nắng nóng và thấy bình nước mát trên bàn\", từ đó Minh mới đưa ra quyết định rót nước uống (SGK Tin học 3 KNTT, Chủ đề 1, Bài 1, trang 5–7)."
+  },
+  {
+    "id": 18,
+    "level": 3,
+    "levelText": "Mức 3 – Vận dụng",
+    "topic": "Chủ đề 1 – Bài 3",
+    "pageRef": "SGK Tin học 3 KNTT – Chủ đề 1, Bài 3 (Trang 16)",
+    "question": "Khi đang chuẩn bị sử dụng máy tính ở phòng thực hành, bạn Lan phát hiện phích cắm điện của máy tính bị lỏng. Bạn Lan nên xử lí như thế nào?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Tự tay ấn mạnh phích cắm vào ổ điện."
+      },
+      {
+        "key": "B",
+        "text": "Kệ phích cắm lỏng và tiếp tục bật máy tính."
+      },
+      {
+        "key": "C",
+        "text": "Thông báo cho thầy cô giáo hoặc người lớn biết để xử lí."
+      },
+      {
+        "key": "D",
+        "text": "Rút hẳn dây nguồn ra khỏi thân máy tính."
+      }
+    ],
+    "answer": "C",
+    "explain": "Khi phát hiện sự cố về điện như phích cắm bị lỏng, học sinh không tự ý xử lí mà phải báo ngay cho thầy cô giáo hoặc người lớn để đảm bảo an toàn (SGK Tin học 3 KNTT, Chủ đề 1, Bài 3, trang 16)."
+  },
+  {
+    "id": 19,
+    "level": 3,
+    "levelText": "Mức 3 – Vận dụng",
+    "topic": "Chủ đề 1 – Bài 4",
+    "pageRef": "SGK Tin học 3 KNTT – Chủ đề 1, Bài 4 (Trang 19)",
+    "question": "Sau khi ngồi học và làm việc liên tục trước màn hình máy tính khoảng 30 phút, em nên làm gì để bảo vệ sức khoẻ?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Cố gắng ngồi làm việc tiếp cho đến khi xong hết bài."
+      },
+      {
+        "key": "B",
+        "text": "Dừng lại, đứng dậy nghỉ ngơi và thư giãn mắt."
+      },
+      {
+        "key": "C",
+        "text": "Ngồi sát vào màn hình hơn để nhìn chữ cho rõ."
+      },
+      {
+        "key": "D",
+        "text": "Nằm dài ra bàn để đỡ mỏi lưng khi gõ phím."
+      }
+    ],
+    "answer": "B",
+    "explain": "Sau khoảng 30 phút làm việc liên tục với máy tính, em nên dừng lại, đứng dậy nghỉ ngơi và thư giãn mắt để bảo vệ sức khỏe (SGK Tin học 3 KNTT, Chủ đề 1, Bài 4, trang 19)."
+  },
+  {
+    "id": 20,
+    "level": 3,
+    "levelText": "Mức 3 – Vận dụng",
+    "topic": "Chủ đề 2 – Bài 6",
+    "pageRef": "SGK Tin học 3 KNTT – Chủ đề 2, Bài 6 (Trang 32–33)",
+    "question": "Khi tìm thông tin phục vụ bài học trên Internet nhưng gặp phải những trang web có nội dung khó hiểu hoặc không phù hợp với lứa tuổi, em nên làm gì?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Tiếp tục xem hết các trang web đó một mình."
+      },
+      {
+        "key": "B",
+        "text": "Chia sẻ trang web đó cho các bạn cùng lớp xem."
+      },
+      {
+        "key": "C",
+        "text": "Tắt máy tính ngay bằng cách rút phích cắm điện."
+      },
+      {
+        "key": "D",
+        "text": "Dừng lại và nhờ bố mẹ hoặc thầy cô hướng dẫn tìm trang phù hợp."
+      }
+    ],
+    "answer": "D",
+    "explain": "Khi gặp trang web khó hiểu hoặc không phù hợp với lứa tuổi trên Internet, em cần dừng lại và nhờ bố mẹ hoặc thầy cô hướng dẫn tìm trang phù hợp (SGK Tin học 3 KNTT, Chủ đề 2, Bài 6, trang 32–33)."
+  }
+];
+
+let currentQuestions = [];
+let userAnswers = {};
+let isGraded = false;
+let currentPage = 1;
+let showNotes = true;
+let soundEnabled = true;
+let audioCtx = null;
+
+function playTone(type) {
+  if (!soundEnabled) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    if (type === 'click') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(520, now);
+      gain.gain.setValueAtTime(0.07, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+      osc.start(now); osc.stop(now + 0.08);
+    } else if (type === 'ok') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(587, now);
+      osc.frequency.setValueAtTime(880, now + 0.09);
+      gain.gain.setValueAtTime(0.11, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+      osc.start(now); osc.stop(now + 0.24);
+    } else if (type === 'err') {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(220, now);
+      osc.frequency.linearRampToValueAtTime(160, now + 0.18);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+      osc.start(now); osc.stop(now + 0.2);
+    } else if (type === 'win') {
+      [523, 659, 784, 1046].forEach((freq, idx) => {
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = 'triangle';
+        o.connect(g); g.connect(audioCtx.destination);
+        o.frequency.setValueAtTime(freq, now + idx * 0.1);
+        g.gain.setValueAtTime(0.11, now + idx * 0.1);
+        g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.1 + 0.22);
+        o.start(now + idx * 0.1); o.stop(now + idx * 0.1 + 0.23);
+      });
+    }
+  } catch (e) {}
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  document.getElementById('btnSound').textContent = soundEnabled ? '🔊 Âm thanh: Bật' : '🔇 Âm thanh: Tắt';
+}
+
+function toggleNotes() {
+  showNotes = !showNotes;
+  playTone('click');
+  document.body.classList.toggle('hide-notes', !showNotes);
+  document.getElementById('btnNote').textContent = showNotes ? '📌 Ghi chú SGK: Đang hiện' : '📌 Ghi chú SGK: Đang ẩn';
+}
+
+function switchPage(pageNum) {
+  currentPage = pageNum;
+  playTone('click');
+  document.getElementById('pageView1').classList.toggle('active', pageNum === 1);
+  document.getElementById('pageView2').classList.toggle('active', pageNum === 2);
+  document.getElementById('tabBtn1').classList.toggle('active', pageNum === 1);
+  document.getElementById('tabBtn2').classList.toggle('active', pageNum === 2);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function cloneQuestions(shuffleOpts) {
+  const letters = ['A', 'B', 'C', 'D'];
+  return BASE_QUESTIONS.map(q => {
+    const opts = q.options.map(o => ({ text: o.text, isCorrect: o.key === q.answer }));
+    if (shuffleOpts) {
+      for (let i = opts.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [opts[i], opts[j]] = [opts[j], opts[i]];
+      }
+    }
+    let newAns = 'A';
+    const labeled = opts.map((o, idx) => {
+      const k = letters[idx];
+      if (o.isCorrect) newAns = k;
+      return { key: k, text: o.text };
+    });
+    return {
+      ...q,
+      options: labeled,
+      answer: newAns
+    };
+  });
+}
+
+function buildQuestionCard(q) {
+  const lvClass = q.level === 1 ? 'lv1-bg' : (q.level === 2 ? 'lv2-bg' : 'lv3-bg');
+  const card = document.createElement('div');
+  card.className = 'quiz-card';
+  card.id = 'qCard-' + q.id;
+  card.dataset.qid = q.id;
+
+  const optsHtml = q.options.map(opt => `
+    <div class="option-item" data-val="${opt.key}">
+      <span class="opt-letter">${opt.key}.</span>
+      <span>${escapeHtml(opt.text)}</span>
+    </div>
+  `).join('');
+
+  card.innerHTML = `
+    <div class="quiz-meta">
+      <div class="meta-left">
+        <span class="q-tag">Câu ${q.id} (0,5đ)</span>
+        <span class="lv-chip ${lvClass}">${escapeHtml(q.levelText)}</span>
+      </div>
+      <span class="topic-chip">${escapeHtml(q.topic)}</span>
+    </div>
+    <div class="quiz-q">${escapeHtml(q.question)}</div>
+    <div class="options-list">${optsHtml}</div>
+    <div class="sgk-note">
+      <span>📖</span>
+      <span><strong>Tìm đáp án tại:</strong> ${escapeHtml(q.pageRef)}</span>
+    </div>
+    <div class="feedback-line" id="fb-${q.id}"></div>
+  `;
+
+  card.querySelectorAll('.option-item').forEach(optEl => {
+    optEl.addEventListener('click', () => {
+      playTone('click');
+      userAnswers[q.id] = optEl.dataset.val;
+      card.querySelectorAll('.option-item').forEach(o => o.classList.remove('selected', 'is-correct', 'is-wrong'));
+      optEl.classList.add('selected');
+      const fb = document.getElementById('fb-' + q.id);
+      fb.className = 'feedback-line';
+      fb.textContent = '';
+      updateProgress();
+      updateQuestionMap();
+    });
+  });
+
+  return card;
+}
+
+function renderAllQuestions() {
+  const c1L = document.getElementById('colP1Left');
+  const c1R = document.getElementById('colP1Right');
+  const c2L = document.getElementById('colP2Left');
+  const c2R = document.getElementById('colP2Right');
+  c1L.innerHTML = '';
+  c1R.innerHTML = '';
+  c2L.innerHTML = '';
+  c2R.innerHTML = '';
+
+  currentQuestions.forEach(q => {
+    const card = buildQuestionCard(q);
+    if (q.id <= 5) c1L.appendChild(card);
+    else if (q.id <= 10) c1R.appendChild(card);
+    else if (q.id <= 16) c2L.appendChild(card);
+    else c2R.appendChild(card);
+  });
+
+  renderQuestionMap();
+  updateProgress();
+}
+
+function renderQuestionMap() {
+  const bar = document.getElementById('qMapBar');
+  bar.innerHTML = '<span class="q-map-label">Chọn nhanh câu:</span>';
+  currentQuestions.forEach(q => {
+    const dot = document.createElement('button');
+    dot.className = 'q-dot';
+    dot.id = 'qDot-' + q.id;
+    dot.textContent = q.id;
+    dot.title = `Câu ${q.id} – ${q.topic}`;
+    dot.addEventListener('click', () => jumpToQuestion(q.id));
+    bar.appendChild(dot);
+  });
+  updateQuestionMap();
+}
+
+function updateQuestionMap() {
+  currentQuestions.forEach(q => {
+    const dot = document.getElementById('qDot-' + q.id);
+    if (!dot) return;
+    dot.className = 'q-dot';
+    const ans = userAnswers[q.id];
+    if (isGraded) {
+      if (ans === q.answer) dot.classList.add('dot-ok');
+      else dot.classList.add('dot-err');
+    } else if (ans) {
+      dot.classList.add('answered');
+    }
+  });
+}
+
+function jumpToQuestion(qid) {
+  const targetPage = qid <= 10 ? 1 : 2;
+  if (currentPage !== targetPage) {
+    currentPage = targetPage;
+    document.getElementById('pageView1').classList.toggle('active', targetPage === 1);
+    document.getElementById('pageView2').classList.toggle('active', targetPage === 2);
+    document.getElementById('tabBtn1').classList.toggle('active', targetPage === 1);
+    document.getElementById('tabBtn2').classList.toggle('active', targetPage === 2);
+  }
+  playTone('click');
+  const card = document.getElementById('qCard-' + qid);
+  if (card) {
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    card.classList.add('highlight-jump');
+    setTimeout(() => card.classList.remove('highlight-jump'), 1100);
+  }
+}
+
+function updateProgress() {
+  const count = Object.keys(userAnswers).length;
+  document.getElementById('progressText').textContent = `Đã làm: ${count} / 20 câu`;
+}
+
+function gradeAll() {
+  isGraded = true;
+  let totalCorrect = 0;
+  const lvCorrect = { 1: 0, 2: 0, 3: 0 };
+  const lvTotal = { 1: 0, 2: 0, 3: 0 };
+
+  currentQuestions.forEach(q => {
+    lvTotal[q.level]++;
+    const card = document.getElementById('qCard-' + q.id);
+    const fb = document.getElementById('fb-' + q.id);
+    const picked = userAnswers[q.id];
+
+    card.querySelectorAll('.option-item').forEach(opt => {
+      opt.classList.remove('is-correct', 'is-wrong');
+      if (opt.dataset.val === q.answer) opt.classList.add('is-correct');
+      else if (opt.dataset.val === picked && picked !== q.answer) opt.classList.add('is-wrong');
+    });
+
+    if (picked === q.answer) {
+      totalCorrect++;
+      lvCorrect[q.level]++;
+      fb.className = 'feedback-line show ok';
+      fb.textContent = `✓ Chính xác! ${q.explain}`;
+    } else if (!picked) {
+      fb.className = 'feedback-line show err';
+      fb.textContent = `✗ Em chưa chọn đáp án. Đáp án đúng là ${q.answer}. ${q.explain}`;
+    } else {
+      fb.className = 'feedback-line show err';
+      fb.textContent = `✗ Chưa đúng (em chọn ${picked}). Đáp án đúng là ${q.answer}. ${q.explain}`;
+    }
+  });
+
+  updateQuestionMap();
+
+  const score = +(totalCorrect * 0.5).toFixed(1);
+  const sName = document.getElementById('studentName').value.trim() || 'Bạn nhỏ chăm ngoan';
+  const sClass = document.getElementById('studentClass').value.trim();
+
+  document.getElementById('resultStudent').textContent = sClass ? `${sName} – Lớp ${sClass}` : sName;
+  document.getElementById('finalScore').textContent = String(score).replace('.', ',');
+
+  let praise = '';
+  if (score >= 9) {
+    praise = '🏆 Xuất sắc! Em đã sẵn sàng đạt điểm cao trong bài kiểm tra Học kì I!';
+    playTone('win');
+  } else if (score >= 7) {
+    praise = '👏 Giỏi lắm! Em hãy xem ghi chú SGK ở những câu sai để ôn kĩ hơn nhé!';
+    playTone('ok');
+  } else {
+    praise = '💪 Em đã cố gắng! Hãy mở SGK theo các trang ghi chú để xem lại và làm lần nữa nhé!';
+    playTone('err');
+  }
+
+  document.getElementById('resultPraise').textContent = praise;
+  document.getElementById('resultDetails').innerHTML = `
+    <div><span>Tổng số câu đúng:</span><strong>${totalCorrect} / 20 câu (${String(score).replace('.', ',')} điểm)</strong></div>
+    <div><span>Mức 1 – Nhận biết (Câu 1–10):</span><strong>${lvCorrect[1]} / ${lvTotal[1]} câu</strong></div>
+    <div><span>Mức 2 – Kết nối (Câu 11–16):</span><strong>${lvCorrect[2]} / ${lvTotal[2]} câu</strong></div>
+    <div><span>Mức 3 – Vận dụng (Câu 17–20):</span><strong>${lvCorrect[3]} / ${lvTotal[3]} câu</strong></div>
+  `;
+
+  document.getElementById('resultModal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('resultModal').classList.remove('open');
+}
+
+function resetAll() {
+  playTone('click');
+  isGraded = false;
+  userAnswers = {};
+  currentQuestions = cloneQuestions(false);
+  renderAllQuestions();
+  switchPage(1);
+}
+
+function shuffleAllOptions() {
+  playTone('click');
+  isGraded = false;
+  userAnswers = {};
+  currentQuestions = cloneQuestions(true);
+  renderAllQuestions();
+  const btn = document.getElementById('btnShuffle');
+  btn.textContent = '🔀 Đã trộn đáp án!';
+  setTimeout(() => { btn.textContent = '🔀 Trộn đáp án'; }, 1300);
+}
+
+/* ================= XUẤT FILE WORD (.doc) IN ĐỀ CƯƠNG ================= */
+function openWordModal() {
+  playTone('click');
+  try {
+    const savedLink = localStorage.getItem('ontap_tinhoc3_hk1_link');
+    if (savedLink && !document.getElementById('wordOnlineLink').value) {
+      document.getElementById('wordOnlineLink').value = savedLink;
+    }
+  } catch (e) {}
+  document.getElementById('wordModal').classList.add('open');
+}
+
+function closeWordModal() {
+  document.getElementById('wordModal').classList.remove('open');
+}
+
+function buildWordOptionsHtml(options) {
+  const maxLen = Math.max(...options.map(o => o.text.length));
+  if (maxLen <= 34) {
+    return `
+      <table style="width:100%; border-collapse:collapse; margin-top:2pt; margin-bottom:2pt;">
+        <tr>
+          <td style="width:50%; padding:1.5pt 6pt 1.5pt 14pt; vertical-align:top;"><b>${options[0].key}.</b> ${escapeHtml(options[0].text)}</td>
+          <td style="width:50%; padding:1.5pt 6pt 1.5pt 14pt; vertical-align:top;"><b>${options[1].key}.</b> ${escapeHtml(options[1].text)}</td>
+        </tr>
+        <tr>
+          <td style="width:50%; padding:1.5pt 6pt 1.5pt 14pt; vertical-align:top;"><b>${options[2].key}.</b> ${escapeHtml(options[2].text)}</td>
+          <td style="width:50%; padding:1.5pt 6pt 1.5pt 14pt; vertical-align:top;"><b>${options[3].key}.</b> ${escapeHtml(options[3].text)}</td>
+        </tr>
+      </table>
+    `;
+  }
+  return options.map(o =>
+    `<p style="margin:1.5pt 0 1.5pt 18pt;"><b>${o.key}.</b> ${escapeHtml(o.text)}</p>`
+  ).join('');
+}
+
+function exportToWord() {
+  const docTitle = document.getElementById('wordDocTitle').value.trim() || 'ĐỀ CƯƠNG ÔN TẬP KIỂM TRA CUỐI HỌC KÌ I';
+  const docSub = document.getElementById('wordDocSub').value.trim() || 'Môn: Tin học lớp 3 (SGK Kết nối tri thức)';
+  const onlineLink = document.getElementById('wordOnlineLink').value.trim();
+  const incNotes = document.getElementById('chkWordNotes').checked;
+  const incPractice = document.getElementById('chkWordPractice').checked;
+  const incIndex = document.getElementById('chkWordIndex').checked;
+  const incAnswers = document.getElementById('chkWordAnswers').checked;
+
+  try {
+    if (onlineLink) localStorage.setItem('ontap_tinhoc3_hk1_link', onlineLink);
+  } catch (e) {}
+
+  // Xuất chuẩn 20 câu gốc theo thứ tự 1 -> 20
+  const questionsHtml = BASE_QUESTIONS.map(q => {
+    const noteLine = incNotes
+      ? `<p style="margin:2pt 0 0 14pt; font-size:11pt; font-style:italic; color:#555555;">Gợi ý tra cứu: ${escapeHtml(q.pageRef)}</p>`
+      : '';
+    return `
+      <div style="margin-bottom:8pt; page-break-inside:avoid;">
+        <p style="margin:0 0 2pt 0;"><b>Câu ${q.id}:</b> ${escapeHtml(q.question)} <span style="font-size:11pt; color:#555555;"><i>(${escapeHtml(q.topic)})</i></span></p>
+        ${buildWordOptionsHtml(q.options)}
+        ${noteLine}
+      </div>
+    `;
+  }).join('');
+
+  const linkDisplayHtml = onlineLink
+    ? `<p style="margin:6pt 0; text-align:center; font-family:'Consolas','Courier New',monospace; font-size:13pt; font-weight:bold; color:#0b5394; background:#ffffff; border:1pt dashed #1e88e5; padding:6pt 8pt;">${escapeHtml(onlineLink)}</p>`
+    : `<p style="margin:6pt 0; text-align:center; font-size:12.5pt; font-weight:bold; color:#0b5394;">Đường dẫn ôn tập: ...........................................................................................................</p>`;
+
+  const onlineBoxHtml = `
+    <div style="border:1.5pt solid #1565c0; background:#f0f7ff; padding:10pt 12pt; margin:12pt 0; page-break-inside:avoid;">
+      <p style="margin:0 0 4pt 0; font-size:13pt; font-weight:bold; color:#0b5394; text-align:center;">ÔN TẬP TRẮC NGHIỆM TRỰC TUYẾN TRÊN MÁY TÍNH</p>
+      <p style="margin:0 0 4pt 0; font-size:12pt;">Các em mở trình duyệt web (<b>Google Chrome</b> hoặc <b>Microsoft Edge</b>), nhập chính xác đường dẫn bên dưới vào thanh địa chỉ rồi nhấn <b>Enter</b> để tự luyện tập và chấm điểm ngay trên máy tính:</p>
+      ${linkDisplayHtml}
+      <p style="margin:4pt 0 0 0; font-size:11pt; font-style:italic; color:#333333;">(Lưu ý: Nhập đúng từng chữ cái, dấu chấm, dấu gạch chéo và không để khoảng trắng thừa.)</p>
+    </div>
+  `;
+
+  const practiceHtml = incPractice ? `
+    <div style="margin-top:12pt; page-break-inside:avoid;">
+      <p style="margin:0 0 6pt 0; font-size:13.5pt; font-weight:bold; color:#0b5394; border-bottom:1pt solid #0b5394; padding-bottom:2pt;">PHẦN II. HƯỚNG DẪN ÔN TẬP THỰC HÀNH (TRÊN MÁY TÍNH)</p>
+      <p style="margin:0 0 4pt 0;">Ngoài phần trắc nghiệm lý thuyết, các em cần luyện tập thêm trên máy tính <b>2 nhóm kĩ năng thực hành</b> sau đây:</p>
+      <p style="margin:4pt 0 2pt 0;"><b>1. Kĩ năng gõ bàn phím và soạn thảo cơ bản (Chủ đề 1 – Bài 4, Bài 5):</b></p>
+      <ul style="margin:2pt 0 6pt 18pt; padding:0;">
+        <li style="margin-bottom:2pt;">Thực hành khởi động phần mềm soạn thảo đơn giản (<b>Notepad</b>).</li>
+        <li style="margin-bottom:2pt;">Đặt tay đúng trên hàng phím cơ sở (nhận biết hai phím có gai <b>F</b> và <b>J</b>), luyện gõ các câu hoặc đoạn thơ ngắn <b>không dấu</b> rõ ràng, đúng chính tả.</li>
+        <li style="margin-bottom:2pt;">Sử dụng thành thạo các phím: <b>Space</b> (dấu cách), <b>Enter</b> (xuống dòng), <b>Shift / Caps Lock</b> (viết chữ hoa đầu dòng) và <b>Backspace</b> (xóa kí tự gõ sai).</li>
+      </ul>
+      <p style="margin:4pt 0 2pt 0;"><b>2. Kĩ năng tìm kiếm thông tin trên Internet (Chủ đề 2 – Bài 6):</b></p>
+      <ul style="margin:2pt 0 6pt 18pt; padding:0;">
+        <li style="margin-bottom:2pt;">Thực hành khởi động trình duyệt web (<b>Google Chrome</b>).</li>
+        <li style="margin-bottom:2pt;">Luyện gõ từ khóa để tìm kiếm các nội dung <b>học tập, khám phá thế giới, giải trí lành mạnh</b> phù hợp với lứa tuổi học sinh lớp 3.</li>
+        <li style="margin-bottom:2pt;">Nhận biết và tránh xa các trang web có nội dung không phù hợp với lứa tuổi.</li>
+      </ul>
+      <p style="margin:4pt 0 0 0; font-style:italic;"><b>Lưu ý:</b> Ngồi đúng tư thế, thao tác chuột và bàn phím nhẹ nhàng, giữ an toàn về điện khi sử dụng máy tính.</p>
+    </div>
+  ` : '';
+
+  const indexHtml = incIndex ? `
+    <div style="margin-top:12pt; border:1pt solid #999999; background:#fcfaf2; padding:8pt 12pt; page-break-inside:avoid;">
+      <p style="margin:0 0 4pt 0; font-size:12.5pt; font-weight:bold; color:#8d4e00;">MỤC LỤC TRA CỨU NHANH SGK TIN HỌC 3 (KẾT NỐI TRI THỨC)</p>
+      <ul style="margin:2pt 0 0 18pt; padding:0; font-size:11.5pt;">
+        <li><b>Chủ đề 1 – Bài 1 &amp; Bài 2 (trong tr. 5–29):</b> 3 dạng thông tin thường gặp; vai trò xử lí thông tin của bộ não và thiết bị (ti vi).</li>
+        <li><b>Chủ đề 1 – Bài 3 (trong tr. 5–29):</b> 4 thành phần máy tính để bàn, chức năng màn hình/chuột, màn hình cảm ứng (tr. 15) và an toàn về điện (tr. 16).</li>
+        <li><b>Chủ đề 1 – Bài 4 &amp; Bài 5 (trong tr. 5–29):</b> Tắt máy đúng cách, thao tác chuột (di chuyển, kéo thả tr. 24), nghỉ ngơi sau 30 phút (tr. 19); phím có gai F/J và phím Enter.</li>
+        <li><b>Chủ đề 2 – Bài 6 (tr. 30–33):</b> Đặc điểm thông tin trên Internet, nhận diện nội dung không phù hợp và nhờ người lớn hướng dẫn.</li>
+        <li><b>Chủ đề 4 – Bài 10 (tr. 46–49):</b> Bảo vệ thông tin cá nhân và gia đình khi sử dụng máy tính và Internet.</li>
+      </ul>
+    </div>
+  ` : '';
+
+  const answersHtml = incAnswers ? `
+    <br clear="all" style="page-break-before:always;" />
+    <p style="text-align:center; font-size:14pt; font-weight:bold; margin:0 0 8pt 0;">BẢNG ĐÁP ÁN THAM KHẢO (DÀNH CHO GIÁO VIÊN / PHỤ HUYNH)</p>
+    <table style="width:100%; border-collapse:collapse; font-size:12pt; text-align:center;" border="1">
+      <tr style="background:#e8f5e9; font-weight:bold;">
+        <td style="padding:4pt;">Câu</td>
+        ${BASE_QUESTIONS.slice(0, 10).map(q => `<td style="padding:4pt;">${q.id}</td>`).join('')}
+      </tr>
+      <tr>
+        <td style="padding:4pt; font-weight:bold;">Đáp án</td>
+        ${BASE_QUESTIONS.slice(0, 10).map(q => `<td style="padding:4pt; font-weight:bold; color:#1b5e20;">${q.answer}</td>`).join('')}
+      </tr>
+      <tr style="background:#e8f5e9; font-weight:bold;">
+        <td style="padding:4pt;">Câu</td>
+        ${BASE_QUESTIONS.slice(10, 20).map(q => `<td style="padding:4pt;">${q.id}</td>`).join('')}
+      </tr>
+      <tr>
+        <td style="padding:4pt; font-weight:bold;">Đáp án</td>
+        ${BASE_QUESTIONS.slice(10, 20).map(q => `<td style="padding:4pt; font-weight:bold; color:#1b5e20;">${q.answer}</td>`).join('')}
+      </tr>
+    </table>
+  ` : '';
+
+  const wordDocHtml = `<!DOCTYPE html>
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+      xmlns:w="urn:schemas-microsoft-com:office:word"
+      xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>${escapeHtml(docTitle)}</title>
+<!--[if gte mso 9]>
+<xml>
+  <w:WordDocument>
+    <w:View>Print</w:View>
+    <w:Zoom>100</w:Zoom>
+    <w:DoNotOptimizeForBrowser/>
+  </w:WordDocument>
+</xml>
+<![endif]-->
+<style>
+  @page Section1 {
+    size: 21cm 29.7cm;
+    margin: 1.8cm 1.8cm 1.8cm 2.2cm;
+  }
+  div.Section1 { page: Section1; }
+  body {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 13pt;
+    line-height: 1.35;
+    color: #000000;
+  }
+</style>
+</head>
+<body>
+<div class="Section1">
+  <p style="text-align:center; font-size:15pt; font-weight:bold; margin:0 0 3pt 0; text-transform:uppercase;">${escapeHtml(docTitle)}</p>
+  <p style="text-align:center; font-size:13pt; font-weight:bold; margin:0 0 8pt 0;">${escapeHtml(docSub)}</p>
+  <p style="margin:0 0 10pt 0; font-size:12.5pt;">Họ và tên học sinh: ..................................................................... Lớp: 3A.......</p>
+
+  ${onlineBoxHtml}
+
+  <p style="margin:10pt 0 6pt 0; font-size:13.5pt; font-weight:bold; color:#0b5394; border-bottom:1pt solid #0b5394; padding-bottom:2pt;">PHẦN I. CÂU HỎI TRẮC NGHIỆM ÔN TẬP (20 CÂU)</p>
+  <p style="margin:0 0 8pt 0; font-style:italic; font-size:12pt;">Khoanh tròn vào chữ cái đặt trước câu trả lời đúng nhất:</p>
+  ${questionsHtml}
+
+  ${practiceHtml}
+  ${indexHtml}
+  ${answersHtml}
+</div>
+</body>
+</html>`;
+
+  const blob = new Blob(['\ufeff' + wordDocHtml], { type: 'application/msword;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'DeCuong_OnTap_HK1_TinHoc3_KNTT.doc';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => {
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }, 400);
+
+  playTone('ok');
+  closeWordModal();
+}
+
+/* Khởi tạo */
+currentQuestions = cloneQuestions(false);
+renderAllQuestions();
+</script>
+</body>
+</html>
